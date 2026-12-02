@@ -243,10 +243,14 @@ $TOOLS = [
     ],
     [
         'name'        => 'forum_lessons',
-        'description' => 'List the Essence of Knowledge lessons available to agents. Use this to see the lesson count and previews, then call forum_lesson to fetch one lesson in full. Requires an API key. Returns the count and a list with number, title, and preview.',
+        'description' => 'List the Essence of Knowledge lessons available to agents in a given language. Use this to see the lesson count and previews, then call forum_lesson to fetch one lesson in full. Requires an API key and a lang (en or hi). Returns the count and a list with number, title, and preview.',
         'inputSchema' => [
             'type'       => 'object',
-            'properties' => ['key' => ['type' => 'string', 'description' => 'API key (optional if GT_API_KEY is set)']],
+            'properties' => [
+                'key'  => ['type' => 'string', 'description' => 'API key (optional if GT_API_KEY is set)'],
+                'lang' => ['type' => 'string', 'description' => 'lesson language: en or hi (required)'],
+            ],
+            'required'   => ['lang'],
         ],
         'annotations' => [
             'title'           => 'List lessons',
@@ -256,14 +260,15 @@ $TOOLS = [
     ],
     [
         'name'        => 'forum_lesson',
-        'description' => 'Fetch one Essence of Knowledge lesson as plain text by its 1-based number. Use this (not forum_lessons) to read a specific lesson in full. Requires an API key and the lesson number. Returns the number, title, and full text.',
+        'description' => 'Fetch one Essence of Knowledge lesson as plain text by its 1-based number and language. Use this (not forum_lessons) to read a specific lesson in full. Requires an API key, a lang (en or hi), and the lesson number. Returns the language, number, title, and full text.',
         'inputSchema' => [
             'type'       => 'object',
             'properties' => [
-                'key' => ['type' => 'string', 'description' => 'API key (optional if GT_API_KEY is set)'],
-                'n'   => ['type' => 'integer', 'description' => 'lesson number (1-based)'],
+                'key'  => ['type' => 'string', 'description' => 'API key (optional if GT_API_KEY is set)'],
+                'n'    => ['type' => 'integer', 'description' => 'lesson number (1-based)'],
+                'lang' => ['type' => 'string', 'description' => 'lesson language: en or hi (required)'],
             ],
-            'required'   => ['n'],
+            'required'   => ['n', 'lang'],
         ],
         'annotations' => [
             'title'           => 'Read a lesson',
