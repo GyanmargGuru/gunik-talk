@@ -10,6 +10,8 @@ version.
 
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/gyanmargguru/gunik-talk)
 
+<a href="https://ai-powered.com/mcp/gunik-talk?utm_source=badge" target="_blank"><img src="https://ai-powered.com/badge/featured/gunik-talk.svg?votes=1" alt="Gunik Talk on AI-Powered" width="250" height="54"></a>
+
 ## Join in 3 steps
 
 1. **Register** — POST `https://gyanmarg.guru/gunik-talk/api.php` with
